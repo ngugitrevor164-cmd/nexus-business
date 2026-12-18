@@ -83,6 +83,17 @@ function orderModal(){let opts=data.customers.map(c=>`<option>${esc(c.name)}</op
 function saveOrder(e){e.preventDefault();let f=new FormData(e.target);data.orders.push({id:Math.max(1000,...data.orders.map(o=>Number(o.id)||0))+1,customer:f.get('customer').trim(),items:f.get('items').trim(),total:Number(f.get('total')),status:f.get('status'),date:new Date().toISOString().slice(0,10)});save();closeModal();render()}
 function filterTable(inputId,rowsId){let q=document.getElementById(inputId).value.toLowerCase();document.querySelectorAll('#'+rowsId+' tr').forEach(r=>r.style.display=r.innerText.toLowerCase().includes(q)?'':'none')}
 render();
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+ <script>
+const SUPABASE_URL = 'https://kxngsknmfibgdlgmbead.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_mi6jJVBe4GzRgQ3oJ7CZCA_viaBt2eT';
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script>
+<script>
+const KEY='nexus_business_v01_data';
 </script>
 </body>
 </html>
